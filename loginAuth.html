@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Login App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .box {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username"><br>
+    <input type="password" id="loginPass" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <p>Don't have account? <a href="#" onclick="showRegister()">Register</a></p>
+</div>
+
+<!-- REGISTER -->
+<div class="box hidden" id="registerBox">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Username"><br>
+    <input type="password" id="regPass" placeholder="Password"><br>
+    <button onclick="register()">Register</button>
+    <p>Already have account? <a href="#" onclick="showLogin()">Login</a></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="box hidden" id="dashboardBox">
+    <h2 id="welcomeText"></h2>
+    <p>This is a secured page.</p>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+    function showRegister() {
+        loginBox.classList.add("hidden");
+        registerBox.classList.remove("hidden");
+    }
+
+    function showLogin() {
+        registerBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+    }
+
+    function register() {
+        const username = document.getElementById("regUser").value;
+        const password = document.getElementById("regPass").value;
+
+        if (username && password) {
+            localStorage.setItem("user", username);
+            localStorage.setItem("pass", password);
+            alert("Registered Successfully!");
+            showLogin();
+        } else {
+            alert("Fill all fields");
+        }
+    }
+
+    function login() {
+        const username = document.getElementById("loginUser").value;
+        const password = document.getElementById("loginPass").value;
+
+        const storedUser = localStorage.getItem("user");
+        const storedPass = localStorage.getItem("pass");
+
+        if (username === storedUser && password === storedPass) {
+            loginBox.classList.add("hidden");
+            dashboardBox.classList.remove("hidden");
+            document.getElementById("welcomeText").innerText =
+                "Welcome " + username;
+        } else {
+            alert("Invalid Credentials");
+        }
+    }
+
+    function logout() {
+        dashboardBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+    }
+</script>
+
+</body>
+</html>
